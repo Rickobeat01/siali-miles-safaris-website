@@ -1,0 +1,113 @@
+<%- include('partials/header', { pageTitle: 'Contact | ' + settings.site_name }) %>
+<%- include('partials/nav') %>
+
+<section class="page-hero">
+    <div class="page-hero-content">
+        <p class="section-subtitle"><%= settings.tagline.toUpperCase() %></p>
+        <h1>Get In Touch</h1>
+        <p>
+            Ready to start planning your Kenyan adventure?
+            Reach out and let's create something unforgettable.
+        </p>
+    </div>
+</section>
+
+<main>
+    <section class="contact-section">
+
+        <div class="section-title">
+            <% if (typeof errors !== 'undefined' && errors.length) { %>
+                <div style="background:#fdecea; color:#611a15; border-radius:8px; padding:16px 20px; margin-bottom:20px; text-align:left;">
+                    <strong>Please fix the following:</strong>
+                    <ul style="margin:8px 0 0 20px;">
+                        <% errors.forEach(function(err) { %><li><%= err %></li><% }); %>
+                    </ul>
+                </div>
+            <% } %>
+
+            <% if (submitted) { %>
+                <div style="background:#e8f5e9; color:#1b5e20; border-radius:8px; padding:16px 20px; margin-bottom:20px;">
+                    <strong>Thank you!</strong> Your enquiry has been received. We'll be in touch shortly.
+                </div>
+            <% } %>
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p>Reach out to us directly, or fill out the form and we'll get back to you as soon as possible.</p>
+
+                <a href="https://wa.me/<%= settings.whatsapp %>" class="whatsapp-button" target="_blank" rel="noopener noreferrer">
+                    💬 Chat on WhatsApp
+                </a>
+
+                <div class="contact-detail">
+                    <strong>Phone</strong>
+                    <p><a href="tel:<%= settings.phone %>"><%= settings.phone %></a></p>
+                </div>
+                <div class="contact-detail">
+                    <strong>Email</strong>
+                    <p><a href="mailto:<%= settings.email %>"><%= settings.email %></a></p>
+                </div>
+                <div class="contact-detail">
+                    <strong>Location</strong>
+                    <p><%= settings.address %></p>
+                </div>
+                <div class="contact-detail">
+                    <strong>Working Hours</strong>
+                    <p><%= settings.working_hours %></p>
+                </div>
+            </div>
+
+            <div class="contact-services">
+                <h3>Our Services</h3>
+                <ul>
+                    <% services.forEach(function(service) { %>
+                        <li><%= service.icon %> <%= service.title %></li>
+                    <% }); %>
+                </ul>
+            </div>
+
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <form action="/contact" method="POST">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" value="<%= formData.name || '' %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" value="<%= formData.email || '' %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" value="<%= formData.phone || '' %>">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service of Interest</label>
+                        <select id="service" name="service">
+                            <option value="">Select a service</option>
+                            <% services.forEach(function(service) { %>
+                                <option value="<%= service.title %>" <%= formData.service === service.title ? 'selected' : '' %>><%= service.title %></option>
+                            <% }); %>
+                            <option value="Other" <%= formData.service === 'Other' ? 'selected' : '' %>>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="travel_date">Preferred Travel Date</label>
+                        <input type="date" id="travel_date" name="travel_date" value="<%= formData.travel_date || '' %>">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Tell Us About Your Trip *</label>
+                        <textarea id="message" name="message" rows="5" required><%= formData.message || '' %></textarea>
+                    </div>
+                    <button type="submit" class="form-button">Send Enquiry</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

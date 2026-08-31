@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Admin' %> | Siali Miles Safaris</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-shell">
+
+    <aside class="admin-sidebar">
+        <div class="admin-sidebar-logo">
+            Siali Miles <span>Safaris</span>
+        </div>
+
+        <nav class="admin-nav">
+            <a href="/admin" class="<%= active === 'dashboard' ? 'active' : '' %>">📊 Dashboard</a>
+            <a href="/admin/enquiries" class="<%= active === 'enquiries' ? 'active' : '' %>">✉️ Enquiries</a>
+            <a href="/admin/safaris" class="<%= active === 'safaris' ? 'active' : '' %>">🦁 Safaris</a>
+            <a href="/admin/destinations" class="<%= active === 'destinations' ? 'active' : '' %>">🗺️ Destinations</a>
+            <a href="/admin/gallery" class="<%= active === 'gallery' ? 'active' : '' %>">🖼️ Gallery</a>
+            <a href="/admin/services" class="<%= active === 'services' ? 'active' : '' %>">🚙 Services</a>
+            <a href="/admin/settings" class="<%= active === 'settings' ? 'active' : '' %>">⚙️ Site Settings</a>
+            <a href="/admin/account" class="<%= active === 'account' ? 'active' : '' %>">🔒 Account</a>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <a href="/" target="_blank" rel="noopener noreferrer">🌐 View Website</a>
+            <form action="/admin/logout" method="POST">
+                <button type="submit" class="admin-logout-btn">Log Out</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <div class="admin-topbar">
+            <span>Logged in as <strong><%= currentAdmin %></strong></span>
+        </div>
+
+        <% if (typeof success !== 'undefined' && success.length) { %>
+            <div class="admin-alert admin-alert-success">
+                <% success.forEach(function(msg) { %><p><%= msg %></p><% }); %>
+            </div>
+        <% } %>
+        <% if (typeof error !== 'undefined' && error.length) { %>
+            <div class="admin-alert admin-alert-error">
+                <% error.forEach(function(msg) { %><p><%= msg %></p><% }); %>
+            </div>
+        <% } %>

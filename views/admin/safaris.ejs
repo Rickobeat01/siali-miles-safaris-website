@@ -1,0 +1,94 @@
+<%- include('partials/header', { pageTitle: 'Safaris', active }) %>
+
+<h1 class="admin-page-title">Safaris</h1>
+
+<div class="admin-panel">
+    <div class="admin-panel-header"><h2>Add New Safari</h2></div>
+    <form action="/admin/safaris" method="POST" enctype="multipart/form-data" class="admin-form admin-form-grid">
+        <div class="form-group">
+            <label for="title">Title *</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" value="Kenya">
+        </div>
+        <div class="form-group">
+            <label for="image">Image</label>
+            <input type="file" id="image" name="image" accept="image/*">
+        </div>
+        <div class="form-group">
+            <label class="admin-checkbox-label">
+                <input type="checkbox" name="featured" value="1"> Featured on homepage
+            </label>
+        </div>
+        <div class="form-group form-group-wide">
+            <label for="description">Description *</label>
+            <textarea id="description" name="description" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="sort_order">Sort Order</label>
+            <input type="number" id="sort_order" name="sort_order" value="0">
+        </div>
+        <div class="form-group form-group-wide">
+            <button type="submit" class="form-button">Add Safari</button>
+        </div>
+    </form>
+</div>
+
+<div class="admin-panel">
+    <div class="admin-panel-header"><h2>Existing Safaris</h2></div>
+
+    <% if (!safaris.length) { %>
+        <p class="admin-empty">No safaris yet.</p>
+    <% } %>
+
+    <div class="admin-card-grid">
+        <% safaris.forEach(function(safari) { %>
+            <div class="admin-content-card">
+                <img src="<%= safari.image || '/images/safari.jpg' %>" alt="<%= safari.title %>">
+                <details>
+                    <summary>
+                        <%= safari.title %>
+                        <% if (safari.featured) { %><span class="admin-badge admin-badge-featured">Featured</span><% } %>
+                    </summary>
+                    <form action="/admin/safaris/<%= safari.id %>" method="POST" enctype="multipart/form-data" class="admin-form">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" name="title" value="<%= safari.title %>" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" name="location" value="<%= safari.location %>">
+                        </div>
+                        <div class="form-group">
+                            <label>Replace Image</label>
+                            <input type="file" name="image" accept="image/*">
+                        </div>
+                        <div class="form-group">
+                            <label class="admin-checkbox-label">
+                                <input type="checkbox" name="featured" value="1" <%= safari.featured ? 'checked' : '' %>> Featured on homepage
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea name="description" rows="3" required><%= safari.description %></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Sort Order</label>
+                            <input type="number" name="sort_order" value="<%= safari.sort_order %>">
+                        </div>
+                        <div class="form-group-actions">
+                            <button type="submit" class="admin-btn admin-btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                    <form action="/admin/safaris/<%= safari.id %>/delete" method="POST" onsubmit="return confirm('Delete this safari?');">
+                        <button type="submit" class="admin-btn admin-btn-danger">Delete</button>
+                    </form>
+                </details>
+            </div>
+        <% }); %>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

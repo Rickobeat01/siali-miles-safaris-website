@@ -1,0 +1,135 @@
+<%- include('partials/header', { pageTitle: settings.site_name }) %>
+<%- include('partials/nav') %>
+
+<main>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-small-title"><%= settings.tagline.toUpperCase() %></p>
+            <h1>Discover the Magic of Kenya</h1>
+            <p>
+                Experience unforgettable wildlife adventures,
+                breathtaking landscapes and authentic African
+                experiences with <%= settings.site_name %>.
+            </p>
+            <div class="hero-buttons">
+                <a href="/safaris" class="hero-button">Explore Our Safaris</a>
+                <a href="/contact" class="hero-button hero-button-outline">Plan Your Adventure</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services (dynamic) -->
+    <section class="why-us">
+        <div class="section-title">
+            <p class="section-subtitle"><%= settings.tagline.toUpperCase() %></p>
+            <h2>Our Services</h2>
+            <p>
+                From exploring Kenya to arranging your travel,
+                <%= settings.site_name %> provides reliable services
+                designed to make every journey comfortable and memorable.
+            </p>
+        </div>
+
+        <div class="why-grid">
+            <% services.forEach(function(service) { %>
+                <a href="/contact" class="why-card">
+                    <div class="why-icon"><%= service.icon %></div>
+                    <h3><%= service.title %></h3>
+                    <p><%= service.description %></p>
+                    <span class="service-link">Enquire Now →</span>
+                </a>
+            <% }); %>
+        </div>
+    </section>
+
+    <!-- Booking CTA -->
+    <section class="booking-cta">
+        <div class="booking-cta-content">
+            <p class="section-subtitle"><%= settings.tagline.toUpperCase() %></p>
+            <h2>Ready to Start Your Journey?</h2>
+            <p>
+                Whether you need a safari, car hire, hotel
+                reservation, air ticket or an unforgettable
+                outdoor experience, we're ready to help.
+            </p>
+            <div class="cta-buttons">
+                <a href="/contact" class="hero-button">Plan Your Journey</a>
+                <a href="https://wa.me/<%= settings.whatsapp %>" class="hero-button hero-button-outline" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Safaris (dynamic) -->
+    <% if (featuredSafaris.length) { %>
+    <section class="packages">
+        <div class="section-title">
+            <h2>Explore Our Safari Experiences</h2>
+            <p>Discover unforgettable adventures across Kenya's most spectacular destinations.</p>
+        </div>
+
+        <div class="package-container">
+            <% featuredSafaris.forEach(function(safari) { %>
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="<%= safari.image || '/images/safari.jpg' %>" alt="<%= safari.title %>">
+                    </div>
+                    <div class="package-content">
+                        <h3><%= safari.title %></h3>
+                        <p><%= safari.description %></p>
+                        <a href="/safaris" class="package-button">View Safari</a>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </section>
+    <% } %>
+
+    <!-- Why Choose Us (features) -->
+    <section class="why-us">
+        <div class="section-title">
+            <h2>Why Choose <%= settings.site_name %>?</h2>
+            <p>We are committed to creating unforgettable African safari experiences for every traveler.</p>
+        </div>
+
+        <div class="features-container">
+            <div class="feature">
+                <div class="feature-icon">🦁</div>
+                <h3>Experienced Guides</h3>
+                <p>Explore Kenya with knowledgeable local guides who know the wildlife, landscapes and culture.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌍</div>
+                <h3>Authentic Experiences</h3>
+                <p>Discover the real Africa through carefully planned and memorable safari experiences.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🛡️</div>
+                <h3>Safe &amp; Reliable</h3>
+                <p>Your safety and comfort are our priorities throughout your safari adventure.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">❤️</div>
+                <h3>Personalized Service</h3>
+                <p>We tailor safari experiences to match your interests, schedule and budget.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking CTA -->
+    <section class="booking-cta">
+        <div class="booking-cta-content">
+            <h2>Ready for Your African Adventure?</h2>
+            <p>
+                Let <%= settings.site_name %> create an unforgettable
+                journey through Kenya's spectacular landscapes and wildlife.
+            </p>
+            <a href="/contact" class="cta-button">Book Your Safari</a>
+        </div>
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

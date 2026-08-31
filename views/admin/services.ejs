@@ -1,0 +1,68 @@
+<%- include('partials/header', { pageTitle: 'Services', active }) %>
+
+<h1 class="admin-page-title">Services</h1>
+
+<div class="admin-panel">
+    <div class="admin-panel-header"><h2>Add New Service</h2></div>
+    <form action="/admin/services" method="POST" class="admin-form admin-form-grid">
+        <div class="form-group">
+            <label for="icon">Icon (emoji)</label>
+            <input type="text" id="icon" name="icon" placeholder="🚙" maxlength="4">
+        </div>
+        <div class="form-group">
+            <label for="title">Title *</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        <div class="form-group form-group-wide">
+            <label for="description">Description *</label>
+            <textarea id="description" name="description" rows="2" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="sort_order">Sort Order</label>
+            <input type="number" id="sort_order" name="sort_order" value="0">
+        </div>
+        <div class="form-group form-group-wide">
+            <button type="submit" class="form-button">Add Service</button>
+        </div>
+    </form>
+</div>
+
+<div class="admin-panel">
+    <div class="admin-panel-header"><h2>Existing Services</h2></div>
+
+    <% if (!services.length) { %>
+        <p class="admin-empty">No services yet.</p>
+    <% } %>
+
+    <% services.forEach(function(service) { %>
+        <details class="admin-accordion-item">
+            <summary><%= service.icon %> <%= service.title %></summary>
+            <form action="/admin/services/<%= service.id %>" method="POST" class="admin-form admin-form-grid">
+                <div class="form-group">
+                    <label>Icon (emoji)</label>
+                    <input type="text" name="icon" value="<%= service.icon %>" maxlength="4">
+                </div>
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" name="title" value="<%= service.title %>" required>
+                </div>
+                <div class="form-group form-group-wide">
+                    <label>Description</label>
+                    <textarea name="description" rows="2" required><%= service.description %></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Sort Order</label>
+                    <input type="number" name="sort_order" value="<%= service.sort_order %>">
+                </div>
+                <div class="form-group-actions">
+                    <button type="submit" class="admin-btn admin-btn-primary">Save Changes</button>
+                </div>
+            </form>
+            <form action="/admin/services/<%= service.id %>/delete" method="POST" onsubmit="return confirm('Delete this service?');">
+                <button type="submit" class="admin-btn admin-btn-danger">Delete Service</button>
+            </form>
+        </details>
+    <% }); %>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,48 @@
+<%- include('partials/header', { pageTitle: 'Destinations | ' + settings.site_name }) %>
+<%- include('partials/nav') %>
+
+<section class="page-hero">
+    <div class="page-hero-content">
+        <p class="section-subtitle"><%= settings.tagline.toUpperCase() %></p>
+        <h1>Explore Kenya</h1>
+        <p>
+            From iconic wildlife reserves to breathtaking
+            landscapes, discover the remarkable destinations
+            that make Kenya unforgettable.
+        </p>
+    </div>
+</section>
+
+<main>
+    <section class="destinations">
+        <div class="section-title">
+            <p class="section-subtitle">DISCOVER KENYA</p>
+            <h2>Our Featured Destinations</h2>
+            <p>
+                Explore some of Kenya's most remarkable destinations,
+                from legendary wildlife reserves to spectacular
+                landscapes. Wherever your journey takes you,
+                <%= settings.site_name %> helps you experience Kenya
+                in comfort and style.
+            </p>
+        </div>
+
+        <div class="destination-grid">
+            <% if (!destinations.length) { %>
+                <p>No destinations are listed just yet — check back soon.</p>
+            <% } %>
+            <% destinations.forEach(function(destination) { %>
+                <div class="destination-card">
+                    <img src="<%= destination.image || '/images/safari.jpg' %>" alt="<%= destination.title %>">
+                    <div class="destination-content">
+                        <h3><%= destination.title %></h3>
+                        <p><%= destination.description %></p>
+                        <a href="/contact" class="package-button">Plan Your Experience →</a>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

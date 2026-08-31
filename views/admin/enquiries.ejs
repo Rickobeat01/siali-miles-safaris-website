@@ -1,0 +1,45 @@
+<%- include('partials/header', { pageTitle: 'Enquiries', active }) %>
+
+<h1 class="admin-page-title">Enquiries</h1>
+
+<div class="admin-filter-tabs">
+    <a href="/admin/enquiries" class="<%= statusFilter === 'all' ? 'active' : '' %>">All</a>
+    <a href="/admin/enquiries?status=new" class="<%= statusFilter === 'new' ? 'active' : '' %>">New</a>
+    <a href="/admin/enquiries?status=read" class="<%= statusFilter === 'read' ? 'active' : '' %>">Read</a>
+    <a href="/admin/enquiries?status=responded" class="<%= statusFilter === 'responded' ? 'active' : '' %>">Responded</a>
+</div>
+
+<div class="admin-panel">
+    <% if (!enquiries.length) { %>
+        <p class="admin-empty">No enquiries found.</p>
+    <% } else { %>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Received</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% enquiries.forEach(function(e) { %>
+                    <tr>
+                        <td><%= e.name %></td>
+                        <td><%= e.email %></td>
+                        <td><%= e.phone || '—' %></td>
+                        <td><%= e.service || '—' %></td>
+                        <td><span class="admin-badge admin-badge-<%= e.status %>"><%= e.status %></span></td>
+                        <td><%= new Date(e.created_at).toLocaleString() %></td>
+                        <td><a href="/admin/enquiries/<%= e.id %>" class="admin-link">View</a></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

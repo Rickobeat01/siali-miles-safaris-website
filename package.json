@@ -1,0 +1,22 @@
+{
+  "name": "siali-miles-safaris",
+  "version": "1.0.0",
+  "description": "Siali Miles Safaris - dynamic website with admin panel, database-backed content and enquiry management",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "seed": "node database/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.3.0",
+    "connect-flash": "^0.1.1",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "express-session": "^1.18.0",
+    "method-override": "^3.0.0",
+    "multer": "^2.2.0"
+  }
+}

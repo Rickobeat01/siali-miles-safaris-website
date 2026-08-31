@@ -1,0 +1,49 @@
+<%- include('partials/header', { pageTitle: 'Safaris | ' + settings.site_name }) %>
+<%- include('partials/nav') %>
+
+<section class="page-hero">
+    <div class="page-hero-content">
+        <p class="section-subtitle"><%= settings.tagline.toUpperCase() %></p>
+        <h1>Discover Kenya's Wild Heart</h1>
+        <p>
+            Journey through breathtaking landscapes, encounter
+            extraordinary wildlife and experience Kenya with <%= settings.site_name %>.
+        </p>
+    </div>
+</section>
+
+<main>
+    <section class="safari-list">
+        <div class="section-title">
+            <p class="section-subtitle"><%= settings.tagline.toUpperCase() %></p>
+            <h2>Explore Our Safari Experiences</h2>
+            <p>
+                Discover Kenya's spectacular wildlife, breathtaking
+                landscapes and unforgettable safari experiences. Choose
+                one of our destinations or let us create a personalised
+                safari just for you.
+            </p>
+        </div>
+
+        <div class="safari-grid">
+            <% if (!safaris.length) { %>
+                <p>No safaris are listed just yet — check back soon.</p>
+            <% } %>
+            <% safaris.forEach(function(safari) { %>
+                <div class="safari-card">
+                    <div class="safari-image">
+                        <img src="<%= safari.image || '/images/safari.jpg' %>" alt="<%= safari.title %>">
+                    </div>
+                    <div class="safari-content">
+                        <span class="safari-location"><%= safari.location %></span>
+                        <h3><%= safari.title %></h3>
+                        <p><%= safari.description %></p>
+                        <a href="/contact" class="hero-button">Plan This Safari →</a>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>

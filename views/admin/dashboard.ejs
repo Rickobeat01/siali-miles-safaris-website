@@ -1,0 +1,67 @@
+<%- include('partials/header', { pageTitle: 'Dashboard', active, currentAdmin, success, error }) %>
+
+<h1 class="admin-page-title">Dashboard</h1>
+
+<div class="admin-stats-grid">
+    <a href="/admin/enquiries" class="admin-stat-card">
+        <span class="admin-stat-number"><%= counts.enquiries %></span>
+        <span class="admin-stat-label">Total Enquiries</span>
+        <% if (counts.newEnquiries > 0) { %>
+            <span class="admin-stat-badge"><%= counts.newEnquiries %> new</span>
+        <% } %>
+    </a>
+    <a href="/admin/safaris" class="admin-stat-card">
+        <span class="admin-stat-number"><%= counts.safaris %></span>
+        <span class="admin-stat-label">Safaris</span>
+    </a>
+    <a href="/admin/destinations" class="admin-stat-card">
+        <span class="admin-stat-number"><%= counts.destinations %></span>
+        <span class="admin-stat-label">Destinations</span>
+    </a>
+    <a href="/admin/gallery" class="admin-stat-card">
+        <span class="admin-stat-number"><%= counts.gallery %></span>
+        <span class="admin-stat-label">Gallery Images</span>
+    </a>
+    <a href="/admin/services" class="admin-stat-card">
+        <span class="admin-stat-number"><%= counts.services %></span>
+        <span class="admin-stat-label">Services</span>
+    </a>
+</div>
+
+<div class="admin-panel">
+    <div class="admin-panel-header">
+        <h2>Recent Enquiries</h2>
+        <a href="/admin/enquiries" class="admin-link">View all →</a>
+    </div>
+
+    <% if (!recentEnquiries.length) { %>
+        <p class="admin-empty">No enquiries yet.</p>
+    <% } else { %>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                    <th>Received</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% recentEnquiries.forEach(function(e) { %>
+                    <tr>
+                        <td><%= e.name %></td>
+                        <td><%= e.email %></td>
+                        <td><%= e.service || '—' %></td>
+                        <td><span class="admin-badge admin-badge-<%= e.status %>"><%= e.status %></span></td>
+                        <td><%= new Date(e.created_at).toLocaleDateString() %></td>
+                        <td><a href="/admin/enquiries/<%= e.id %>" class="admin-link">View</a></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

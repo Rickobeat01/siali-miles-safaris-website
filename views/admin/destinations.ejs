@@ -1,0 +1,73 @@
+<%- include('partials/header', { pageTitle: 'Destinations', active }) %>
+
+<h1 class="admin-page-title">Destinations</h1>
+
+<div class="admin-panel">
+    <div class="admin-panel-header"><h2>Add New Destination</h2></div>
+    <form action="/admin/destinations" method="POST" enctype="multipart/form-data" class="admin-form admin-form-grid">
+        <div class="form-group">
+            <label for="title">Title *</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        <div class="form-group">
+            <label for="image">Image</label>
+            <input type="file" id="image" name="image" accept="image/*">
+        </div>
+        <div class="form-group form-group-wide">
+            <label for="description">Description *</label>
+            <textarea id="description" name="description" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="sort_order">Sort Order</label>
+            <input type="number" id="sort_order" name="sort_order" value="0">
+        </div>
+        <div class="form-group form-group-wide">
+            <button type="submit" class="form-button">Add Destination</button>
+        </div>
+    </form>
+</div>
+
+<div class="admin-panel">
+    <div class="admin-panel-header"><h2>Existing Destinations</h2></div>
+
+    <% if (!destinations.length) { %>
+        <p class="admin-empty">No destinations yet.</p>
+    <% } %>
+
+    <div class="admin-card-grid">
+        <% destinations.forEach(function(destination) { %>
+            <div class="admin-content-card">
+                <img src="<%= destination.image || '/images/safari.jpg' %>" alt="<%= destination.title %>">
+                <details>
+                    <summary><%= destination.title %></summary>
+                    <form action="/admin/destinations/<%= destination.id %>" method="POST" enctype="multipart/form-data" class="admin-form">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" name="title" value="<%= destination.title %>" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Replace Image</label>
+                            <input type="file" name="image" accept="image/*">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea name="description" rows="3" required><%= destination.description %></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Sort Order</label>
+                            <input type="number" name="sort_order" value="<%= destination.sort_order %>">
+                        </div>
+                        <div class="form-group-actions">
+                            <button type="submit" class="admin-btn admin-btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                    <form action="/admin/destinations/<%= destination.id %>/delete" method="POST" onsubmit="return confirm('Delete this destination?');">
+                        <button type="submit" class="admin-btn admin-btn-danger">Delete</button>
+                    </form>
+                </details>
+            </div>
+        <% }); %>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

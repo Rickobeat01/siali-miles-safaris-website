@@ -1,0 +1,55 @@
+<%- include('partials/header', { pageTitle: 'Enquiry from ' + enquiry.name, active }) %>
+
+<a href="/admin/enquiries" class="admin-link">← Back to Enquiries</a>
+
+<h1 class="admin-page-title">Enquiry from <%= enquiry.name %></h1>
+
+<div class="admin-panel admin-detail-panel">
+
+    <div class="admin-detail-row">
+        <strong>Name</strong>
+        <span><%= enquiry.name %></span>
+    </div>
+    <div class="admin-detail-row">
+        <strong>Email</strong>
+        <span><a href="mailto:<%= enquiry.email %>"><%= enquiry.email %></a></span>
+    </div>
+    <div class="admin-detail-row">
+        <strong>Phone</strong>
+        <span><%= enquiry.phone || '—' %></span>
+    </div>
+    <div class="admin-detail-row">
+        <strong>Service of Interest</strong>
+        <span><%= enquiry.service || '—' %></span>
+    </div>
+    <div class="admin-detail-row">
+        <strong>Preferred Travel Date</strong>
+        <span><%= enquiry.travel_date || '—' %></span>
+    </div>
+    <div class="admin-detail-row">
+        <strong>Received</strong>
+        <span><%= new Date(enquiry.created_at).toLocaleString() %></span>
+    </div>
+    <div class="admin-detail-row">
+        <strong>Message</strong>
+        <p class="admin-detail-message"><%= enquiry.message %></p>
+    </div>
+
+    <div class="admin-detail-actions">
+        <form action="/admin/enquiries/<%= enquiry.id %>/status" method="POST" class="admin-inline-form">
+            <label for="status">Status</label>
+            <select name="status" id="status" onchange="this.form.submit()">
+                <option value="new" <%= enquiry.status === 'new' ? 'selected' : '' %>>New</option>
+                <option value="read" <%= enquiry.status === 'read' ? 'selected' : '' %>>Read</option>
+                <option value="responded" <%= enquiry.status === 'responded' ? 'selected' : '' %>>Responded</option>
+            </select>
+        </form>
+
+        <form action="/admin/enquiries/<%= enquiry.id %>/delete" method="POST" onsubmit="return confirm('Delete this enquiry permanently?');">
+            <button type="submit" class="admin-btn admin-btn-danger">Delete Enquiry</button>
+        </form>
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>

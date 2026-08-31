@@ -1,0 +1,46 @@
+<%- include('partials/header', { pageTitle: 'Gallery', active }) %>
+
+<h1 class="admin-page-title">Gallery</h1>
+
+<div class="admin-panel">
+    <div class="admin-panel-header"><h2>Upload New Image</h2></div>
+    <form action="/admin/gallery" method="POST" enctype="multipart/form-data" class="admin-form admin-form-grid">
+        <div class="form-group">
+            <label for="image">Image *</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+        </div>
+        <div class="form-group">
+            <label for="caption">Caption</label>
+            <input type="text" id="caption" name="caption">
+        </div>
+        <div class="form-group">
+            <label for="sort_order">Sort Order</label>
+            <input type="number" id="sort_order" name="sort_order" value="0">
+        </div>
+        <div class="form-group form-group-wide">
+            <button type="submit" class="form-button">Upload Image</button>
+        </div>
+    </form>
+</div>
+
+<div class="admin-panel">
+    <div class="admin-panel-header"><h2>Gallery Images</h2></div>
+
+    <% if (!images.length) { %>
+        <p class="admin-empty">No images yet.</p>
+    <% } %>
+
+    <div class="admin-gallery-grid">
+        <% images.forEach(function(img) { %>
+            <div class="admin-gallery-item">
+                <img src="<%= img.image %>" alt="<%= img.caption || '' %>">
+                <p><%= img.caption || '—' %></p>
+                <form action="/admin/gallery/<%= img.id %>/delete" method="POST" onsubmit="return confirm('Delete this image?');">
+                    <button type="submit" class="admin-btn admin-btn-danger admin-btn-small">Delete</button>
+                </form>
+            </div>
+        <% }); %>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

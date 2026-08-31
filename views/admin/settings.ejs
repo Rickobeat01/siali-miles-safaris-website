@@ -1,0 +1,44 @@
+<%- include('partials/header', { pageTitle: 'Site Settings', active }) %>
+
+<h1 class="admin-page-title">Site Settings</h1>
+
+<div class="admin-panel">
+    <p class="admin-panel-note">
+        These details appear in the site footer, contact page and header across the whole public website.
+    </p>
+    <form action="/admin/settings" method="POST" class="admin-form admin-form-grid">
+        <div class="form-group">
+            <label for="site_name">Site Name</label>
+            <input type="text" id="site_name" name="site_name" value="<%= settings.site_name %>" required>
+        </div>
+        <div class="form-group">
+            <label for="tagline">Tagline</label>
+            <input type="text" id="tagline" name="tagline" value="<%= settings.tagline %>" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone" value="<%= settings.phone %>" placeholder="+254712707369" required>
+        </div>
+        <div class="form-group">
+            <label for="whatsapp">WhatsApp Number (digits only, no +)</label>
+            <input type="text" id="whatsapp" name="whatsapp" value="<%= settings.whatsapp %>" placeholder="254712707369" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" value="<%= settings.email %>" required>
+        </div>
+        <div class="form-group">
+            <label for="address">Address / Location</label>
+            <input type="text" id="address" name="address" value="<%= settings.address %>" required>
+        </div>
+        <div class="form-group form-group-wide">
+            <label for="working_hours">Working Hours</label>
+            <input type="text" id="working_hours" name="working_hours" value="<%= settings.working_hours %>">
+        </div>
+        <div class="form-group form-group-wide">
+            <button type="submit" class="form-button">Save Settings</button>
+        </div>
+    </form>
+</div>
+
+<%- include('partials/footer') %>

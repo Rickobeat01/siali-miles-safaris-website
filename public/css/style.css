@@ -1,0 +1,2256 @@
+/* =========================================================
+   SIALI MILES SAFARIS
+   MAIN WEBSITE STYLESHEET
+   ========================================================= */
+
+
+/* =========================================================
+   1. RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   2. BODY
+   ========================================================= */
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #f5f1e8;
+    line-height: 1.6;
+}
+
+main {
+    text-align: center;
+}
+
+
+/* =========================================================
+   3. NAVIGATION
+   ========================================================= */
+
+header {
+    background-color: #1f3d2b;
+    padding: 20px 60px;
+    position: relative;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* Logo */
+
+.logo {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #d9a441;
+}
+
+
+/* Navigation */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    position: relative;
+    display: inline-block;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    padding: 8px 4px;
+
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #d9a441;
+}
+
+
+/* Navigation underline */
+
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 2px;
+
+    background-color: #d9a441;
+
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* Mobile menu button */
+
+.menu-toggle {
+    display: none;
+
+    background: transparent;
+    border: none;
+
+    color: white;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    padding: 5px;
+}
+
+
+/* =========================================================
+   4. GENERAL SECTION TITLE
+   ========================================================= */
+
+.section-title {
+    max-width: 800px;
+
+    margin: 0 auto 50px;
+
+    text-align: center;
+}
+
+.section-subtitle {
+    color: #d9a441;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 10px;
+}
+
+.section-title h2 {
+    color: #1f3d2b;
+
+    font-size: 38px;
+
+    line-height: 1.2;
+
+    margin-bottom: 15px;
+}
+
+.section-title p:not(.section-subtitle) {
+    color: #666;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   5. HOME HERO
+   ========================================================= */
+
+.hero {
+    position: relative;
+
+    min-height: 85vh;
+
+    background-image: url("../images/safari.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+
+/* Hero overlay */
+
+.hero-overlay {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.45);
+}
+
+
+/* Hero content */
+
+.hero-content {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 850px;
+
+    padding: 30px;
+
+    color: white;
+}
+
+.hero-small-title {
+    color: #d9a441;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    color: white;
+
+    font-size: 60px;
+
+    line-height: 1.1;
+
+    margin-bottom: 25px;
+}
+
+.hero-content > p:not(.hero-small-title) {
+    color: white;
+
+    font-size: 20px;
+
+    line-height: 1.7;
+
+    margin-bottom: 35px;
+}
+
+
+/* Hero buttons */
+
+.hero-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.hero-button {
+    display: inline-block;
+
+    background-color: #d9a441;
+
+    color: white;
+
+    padding: 15px 30px;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    border-radius: 5px;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: #b8862d;
+
+    transform: translateY(-2px);
+}
+
+.hero-button-outline {
+    background-color: transparent;
+
+    border: 2px solid white;
+}
+
+.hero-button-outline:hover {
+    background-color: white;
+
+    color: #1f3d2b;
+}
+
+
+/* =========================================================
+   6. PAGE HERO
+   ========================================================= */
+
+.page-hero {
+    min-height: 38vh;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.58),
+            rgba(0, 0, 0, 0.58)
+        ),
+        url("../images/safari.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.page-hero-content {
+    max-width: 850px;
+
+    padding: 30px;
+}
+
+.page-hero-content h1 {
+    color: white;
+
+    font-size: 52px;
+
+    line-height: 1.2;
+
+    margin-bottom: 15px;
+}
+
+.page-hero-content p:not(.section-subtitle) {
+    color: white;
+
+    font-size: 20px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   7. PACKAGES
+   ========================================================= */
+
+.packages {
+    padding: 80px 60px;
+
+    background-color: #f5f1e8;
+}
+
+.package-container {
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+}
+
+.package-card {
+    background-color: white;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.12);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.package-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+.package-image {
+    width: 100%;
+    height: 220px;
+
+    overflow: hidden;
+}
+
+.package-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+}
+
+.package-card:hover .package-image img {
+    transform: scale(1.08);
+}
+
+.package-content {
+    padding: 25px;
+}
+
+.package-content h3 {
+    color: #1f3d2b;
+
+    font-size: 24px;
+
+    margin-bottom: 15px;
+}
+
+.package-content p {
+    color: #555;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    margin-bottom: 20px;
+}
+
+.package-button {
+    display: inline-block;
+
+    background-color: #1f3d2b;
+
+    color: white;
+
+    padding: 12px 22px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    border-radius: 5px;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.package-button:hover {
+    background-color: #d9a441;
+
+    color: #1f3d2b;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   8. WHY CHOOSE US
+   ========================================================= */
+
+.why-us {
+    padding: 80px 60px;
+
+    background-color: #f5f1e8;
+}
+
+.why-grid {
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+}
+
+.why-card {
+    background-color: white;
+
+    padding: 40px 30px;
+
+    text-align: center;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.why-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.why-icon {
+    font-size: 45px;
+
+    margin-bottom: 20px;
+}
+
+.why-card h3 {
+    color: #1f3d2b;
+
+    font-size: 22px;
+
+    margin-bottom: 15px;
+}
+
+.why-card p {
+    color: #666;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   8b. FEATURES GRID (Home "Why Choose Us" #2 section)
+   ========================================================= */
+
+.features-container {
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 30px;
+}
+
+.feature {
+    background-color: white;
+
+    padding: 40px 30px;
+
+    text-align: center;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.feature-icon {
+    font-size: 45px;
+
+    margin-bottom: 20px;
+}
+
+.feature h3 {
+    color: #1f3d2b;
+
+    font-size: 22px;
+
+    margin-bottom: 15px;
+}
+
+.feature p {
+    color: #666;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   9. BOOKING CTA
+   ========================================================= */
+
+.booking-cta {
+    position: relative;
+
+    padding: 90px 30px;
+
+    background-image:
+        linear-gradient(
+            rgba(31, 61, 43, 0.92),
+            rgba(31, 61, 43, 0.92)
+        ),
+        url("../images/safari.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    text-align: center;
+
+    color: white;
+}
+
+.booking-cta-content {
+    max-width: 800px;
+
+    margin: 0 auto;
+}
+
+.booking-cta .section-subtitle {
+    color: #d9a441;
+
+    margin-bottom: 15px;
+}
+
+.booking-cta h2 {
+    color: white;
+
+    font-size: 42px;
+
+    margin-bottom: 20px;
+}
+
+.booking-cta p:not(.section-subtitle) {
+    color: #eeeeee;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+}
+
+.cta-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.cta-button {
+    display: inline-block;
+
+    background-color: #d9a441;
+
+    color: white;
+
+    padding: 16px 32px;
+
+    border-radius: 5px;
+
+    text-decoration: none;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #b8862d;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   10. SAFARIS PAGE
+   ========================================================= */
+
+.safari-list {
+    padding: 70px 30px 80px;
+
+    background-color: #f5f1e8;
+}
+
+.safari-card {
+    max-width: 1100px;
+
+    margin: 0 auto 50px;
+
+    background-color: white;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.10);
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: stretch;
+}
+
+.safari-image {
+    background-color: #f5f1e8;
+
+    overflow: hidden;
+
+    display: block;
+}
+
+.safari-image img {
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.safari-content {
+    padding: 50px 45px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: flex-start;
+}
+
+.safari-location {
+    color: #d9a441;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 12px;
+}
+
+.safari-content h3 {
+    color: #1f3d2b;
+
+    font-size: 34px;
+
+    margin-bottom: 18px;
+}
+
+.safari-content p {
+    color: #666;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   11. DESTINATIONS
+   ========================================================= */
+
+.destinations {
+    padding: 70px 30px 80px;
+
+    background-color: #f5f1e8;
+}
+
+.destination-grid {
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 35px;
+}
+
+.destination-card {
+    background-color: white;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.10);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.15);
+}
+
+.destination-card > img {
+    width: 100%;
+
+    height: 300px;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+.destination-content {
+    padding: 30px;
+
+    text-align: left;
+}
+
+.destination-content h3 {
+    color: #1f3d2b;
+
+    font-size: 27px;
+
+    margin-bottom: 15px;
+}
+
+.destination-content p {
+    color: #666;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   12. GALLERY
+   ========================================================= */
+
+.gallery-section {
+    padding: 70px 30px 80px;
+
+    background-color: #f5f1e8;
+}
+
+.gallery-grid {
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 30px;
+}
+
+.gallery-item {
+    position: relative;
+
+    height: 280px;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    background-color: #f5f1e8;
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.10);
+
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition:
+        transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06);
+}
+
+
+/* =========================================================
+   13. ABOUT US
+   ========================================================= */
+
+.about-section {
+    padding: 70px 30px 80px;
+
+    background-color: #f5f1e8;
+}
+
+.about-content {
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 60px;
+
+    align-items: center;
+}
+
+.about-text {
+    text-align: left;
+}
+
+.about-text h2 {
+    color: #1f3d2b;
+
+    font-size: 36px;
+
+    margin-bottom: 25px;
+}
+
+.about-text p {
+    color: #555;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+}
+
+.about-image {
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.about-image img {
+    width: 100%;
+
+    height: 400px;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* =========================================================
+   14. MISSION
+   ========================================================= */
+
+.mission {
+    max-width: 900px;
+
+    margin: 70px auto;
+
+    padding: 55px 45px;
+
+    text-align: center;
+
+    background-color: white;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.mission h2 {
+    color: #1f3d2b;
+
+    font-size: 32px;
+
+    margin-bottom: 18px;
+}
+
+.mission p {
+    color: #555;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   15. VALUES
+   ========================================================= */
+
+.values {
+    max-width: 1100px;
+
+    margin: 70px auto 80px;
+
+    padding: 0 30px;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.value {
+    padding: 35px 28px;
+
+    text-align: center;
+
+    background-color: white;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.08);
+
+    border-bottom: 4px solid #1f3d2b;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.value:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.13);
+}
+
+.value h3 {
+    color: #1f3d2b;
+
+    font-size: 23px;
+
+    margin-bottom: 12px;
+}
+
+.value p {
+    color: #666;
+
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   16. CONTACT PAGE
+   ========================================================= */
+
+
+/* Contact section */
+
+.contact-section {
+    padding: 30px 30px 70px;
+
+    background-color: #f5f1e8;
+}
+
+
+/*
+   IMPORTANT:
+   The contact introduction is inside the page hero.
+   Therefore we keep the contact section itself compact.
+*/
+
+.contact-section > .section-title {
+    max-width: 850px;
+
+    margin: 0 auto 20px;
+
+    padding: 0 20px;
+
+    text-align: center;
+}
+
+
+/* Contact intro text */
+
+.contact-section > .section-title h2 {
+    color: #1f3d2b;
+
+    font-size: 38px;
+
+    margin-bottom: 10px;
+}
+
+.contact-section > .section-title p {
+    color: #555;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   CONTACT CONTAINER
+   ========================================================= */
+
+.contact-container {
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    /*
+       Three columns because the HTML contains:
+       1. Contact information
+       2. Services
+       3. Contact form
+    */
+
+    grid-template-columns:
+        0.9fr
+        0.7fr
+        1.3fr;
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+
+/* =========================================================
+   CONTACT INFORMATION
+   ========================================================= */
+
+.contact-info {
+    background-color: #1f3d2b;
+
+    color: white;
+
+    padding: 35px;
+
+    border-radius: 10px;
+
+    text-align: left;
+}
+
+.contact-info h3 {
+    color: #d9a441;
+
+    font-size: 28px;
+
+    margin-bottom: 20px;
+}
+
+.contact-info > p {
+    color: #eeeeee;
+
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+}
+
+
+/* Contact details */
+
+.contact-detail {
+    margin-bottom: 22px;
+}
+
+.contact-detail strong {
+    display: block;
+
+    color: #d9a441;
+
+    font-size: 17px;
+
+    margin-bottom: 6px;
+}
+
+.contact-detail p {
+    color: #eeeeee;
+
+    line-height: 1.6;
+}
+
+.contact-detail a {
+    color: #eeeeee;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.contact-detail a:hover {
+    color: #d9a441;
+}
+
+
+/* =========================================================
+   WHATSAPP BUTTON
+   ========================================================= */
+
+.whatsapp-button {
+    display: block;
+
+    width: 100%;
+
+    padding: 14px 20px;
+
+    margin-bottom: 25px;
+
+    background-color: #25d366;
+
+    color: white;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    border-radius: 5px;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.whatsapp-button:hover {
+    background-color: #1da851;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   CONTACT SERVICES
+   ========================================================= */
+
+.contact-services {
+    margin: 0;
+
+    padding: 30px;
+
+    background-color: white;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+
+    text-align: left;
+}
+
+.contact-services h3 {
+    color: #1f3d2b;
+
+    font-size: 24px;
+
+    margin-bottom: 18px;
+}
+
+.contact-services ul {
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0;
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 4px;
+}
+
+.contact-services li {
+    color: #555;
+
+    font-weight: 600;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #eee;
+}
+
+.contact-services li:last-child {
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   CONTACT FORM
+   ========================================================= */
+
+.contact-form {
+    background-color: white;
+
+    padding: 35px;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.10);
+
+    text-align: left;
+}
+
+.contact-form h3 {
+    color: #1f3d2b;
+
+    font-size: 28px;
+
+    margin-bottom: 25px;
+}
+
+
+/* Form group */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+
+    color: #333;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    margin-bottom: 7px;
+}
+
+
+/* Inputs */
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+
+    padding: 13px 14px;
+
+    border: 1px solid #cccccc;
+
+    border-radius: 5px;
+
+    background-color: white;
+
+    color: #333;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #1f3d2b;
+
+    box-shadow:
+        0 0 0 2px rgba(31, 61, 43, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+
+/* Submit button */
+
+.form-button {
+    width: 100%;
+
+    padding: 15px;
+
+    background-color: #d9a441;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.form-button:hover {
+    background-color: #b8862d;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   17. SERVICES SECTION
+   ========================================================= */
+
+.services {
+    max-width: 1200px;
+
+    margin: 80px auto 0;
+
+    padding: 0 30px 80px;
+}
+
+.services-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+    margin-top: 40px;
+}
+
+.service-card {
+    display: block;
+
+    background-color: white;
+
+    padding: 35px 28px;
+
+    border-radius: 12px;
+
+    border-top: 4px solid #d9a441;
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.08);
+
+    text-decoration: none;
+
+    color: inherit;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.13);
+}
+
+.service-card h3 {
+    color: #1f3d2b;
+
+    font-size: 22px;
+
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #666;
+
+    line-height: 1.7;
+
+    margin-bottom: 20px;
+}
+
+.service-link {
+    display: inline-block;
+
+    color: #d9a441;
+
+    font-size: 15px;
+
+    font-weight: bold;
+}
+
+.service-card:hover .service-link {
+    color: #b8862d;
+}
+
+
+/* =========================================================
+   18. FOOTER
+   ========================================================= */
+
+.footer {
+    background-color: #1f3d2b;
+
+    color: #dddddd;
+
+    padding-top: 60px;
+}
+
+.footer-container {
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 0 40px 50px;
+
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr 1fr 1fr;
+
+    gap: 40px;
+}
+
+.footer-column h3 {
+    color: white;
+
+    font-size: 20px;
+
+    margin-bottom: 20px;
+}
+
+.footer-column p {
+    color: #dddddd;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    margin-bottom: 10px;
+}
+
+.footer-column ul {
+    list-style: none;
+
+    padding: 0;
+}
+
+.footer-column li {
+    margin-bottom: 10px;
+
+    font-size: 15px;
+}
+
+.footer-column a {
+    color: #dddddd;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+    color: #d9a441;
+}
+
+.footer-bottom {
+    border-top:
+        1px solid rgba(255, 255, 255, 0.15);
+
+    text-align: center;
+
+    padding: 20px;
+
+    font-size: 14px;
+
+    color: #bbbbbb;
+}
+
+
+/* =========================================================
+   19. TABLET RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    header {
+        padding: 20px 30px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 50px;
+    }
+
+    .package-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-form {
+        grid-column: 1 / -1;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================================
+   20. MOBILE NAVIGATION
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 15px 20px;
+    }
+
+    nav {
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        background-color: #1f3d2b;
+
+        flex-direction: column;
+
+        gap: 0;
+
+        padding: 10px 0;
+
+        box-shadow:
+            0 5px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block;
+
+        width: 100%;
+
+        padding: 15px 20px;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        min-height: 80vh;
+    }
+
+    .hero-content {
+        padding: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-small-title {
+        font-size: 13px;
+
+        letter-spacing: 3px;
+    }
+
+    .hero-content > p:not(.hero-small-title) {
+        font-size: 17px;
+    }
+
+
+    /* Page hero */
+
+    .page-hero {
+        min-height: 35vh;
+    }
+
+    .page-hero-content h1 {
+        font-size: 38px;
+    }
+
+    .page-hero-content p:not(.section-subtitle) {
+        font-size: 17px;
+    }
+
+
+    /* Packages */
+
+    .packages {
+        padding: 60px 30px;
+    }
+
+
+    /* Why */
+
+    .why-us {
+        padding: 60px 30px;
+    }
+
+
+    /* Safari */
+
+    .safari-list {
+        padding: 60px 20px;
+    }
+
+    .safari-card {
+        grid-template-columns: 1fr;
+
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .safari-image img {
+        height: 300px;
+    }
+
+    .safari-content {
+        padding: 35px 25px;
+    }
+
+    .safari-content h3 {
+        font-size: 28px;
+    }
+
+
+    /* Destinations */
+
+    .destinations {
+        padding: 60px 20px;
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+
+        padding: 0;
+    }
+
+    .destination-card > img {
+        height: 260px;
+    }
+
+
+    /* Gallery */
+
+    .gallery-section {
+        padding: 60px 20px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        padding: 0;
+
+        gap: 20px;
+    }
+
+    .gallery-item {
+        height: 240px;
+    }
+
+
+    /* About */
+
+    .about-section {
+        padding: 60px 30px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+    }
+
+    .about-image img {
+        height: 350px;
+    }
+
+
+    /* Mission */
+
+    .mission {
+        margin: 50px 20px;
+
+        padding: 40px 25px;
+    }
+
+
+    /* Values */
+
+    .values {
+        grid-template-columns: 1fr 1fr;
+
+        padding: 0 20px;
+    }
+
+
+    /* Contact */
+
+    .contact-section {
+        padding: 25px 20px 60px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 20px;
+    }
+
+    .contact-form {
+        grid-column: 1 / -1;
+    }
+
+    .contact-info,
+    .contact-services,
+    .contact-form {
+        padding: 28px;
+    }
+
+
+    /* Services */
+
+    .services {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* CTA */
+
+    .booking-cta {
+        padding: 65px 20px;
+    }
+
+    .booking-cta h2 {
+        font-size: 32px;
+    }
+
+
+    /* Footer */
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+}
+
+
+/* =========================================================
+   21. SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .logo {
+        font-size: 22px;
+    }
+
+
+    /* General titles */
+
+    .section-title {
+        margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .section-title p:not(.section-subtitle) {
+        font-size: 16px;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        min-height: 80vh;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .hero-button {
+        width: 100%;
+
+        max-width: 280px;
+    }
+
+
+    /* Packages */
+
+    .packages {
+        padding: 50px 20px;
+    }
+
+    .package-container {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Why */
+
+    .why-us {
+        padding: 50px 20px;
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .why-card {
+        padding: 30px 25px;
+    }
+
+    .features-container {
+        grid-template-columns: 1fr;
+    }
+
+    .feature {
+        padding: 30px 25px;
+    }
+
+
+    /* Page hero */
+
+    .page-hero {
+        min-height: 32vh;
+    }
+
+    .page-hero-content {
+        padding: 20px;
+    }
+
+    .page-hero-content h1 {
+        font-size: 34px;
+    }
+
+    .page-hero-content p:not(.section-subtitle) {
+        font-size: 16px;
+    }
+
+
+    /* Safari */
+
+    .safari-list {
+        padding: 50px 20px;
+    }
+
+    .safari-image img {
+        height: 240px;
+    }
+
+
+    /* Destinations */
+
+    .destination-content {
+        padding: 25px;
+    }
+
+    .destination-card > img {
+        height: 220px;
+    }
+
+
+    /* Gallery */
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item {
+        height: 250px;
+    }
+
+
+    /* About */
+
+    .about-section {
+        padding: 50px 20px;
+    }
+
+    .about-text h2 {
+        font-size: 30px;
+    }
+
+    .about-text p {
+        font-size: 16px;
+    }
+
+    .about-image img {
+        height: 280px;
+    }
+
+
+    /* Mission */
+
+    .mission h2 {
+        font-size: 27px;
+    }
+
+    .mission p {
+        font-size: 16px;
+    }
+
+
+    /* Values */
+
+    .values {
+        grid-template-columns: 1fr;
+
+        padding: 0 20px;
+    }
+
+
+    /* =====================================================
+       CONTACT MOBILE
+       ===================================================== */
+
+    .contact-section {
+        padding: 20px 15px 45px;
+    }
+
+    .contact-section > .section-title {
+        margin-bottom: 15px;
+
+        padding: 0 10px;
+    }
+
+    .contact-section > .section-title h2 {
+        font-size: 30px;
+
+        margin-bottom: 8px;
+    }
+
+    .contact-section > .section-title p {
+        font-size: 16px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .contact-form {
+        grid-column: auto;
+    }
+
+    .contact-info,
+    .contact-services,
+    .contact-form {
+        padding: 25px;
+    }
+
+    .contact-info h3,
+    .contact-form h3 {
+        font-size: 24px;
+    }
+
+    .contact-services ul {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* CTA */
+
+    .booking-cta h2 {
+        font-size: 30px;
+    }
+
+    .booking-cta p:not(.section-subtitle) {
+        font-size: 16px;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .cta-buttons .hero-button,
+    .cta-button {
+        width: 100%;
+
+        max-width: 280px;
+    }
+
+
+    /* Services */
+
+    .services {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+
+    /* Footer */
+
+    .footer {
+        padding-top: 50px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+
+        padding-left: 25px;
+        padding-right: 25px;
+
+        gap: 35px;
+    }
+
+    .footer-column {
+        text-align: center;
+    }
+}
+
+
+/* =========================================================
+   22. VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .page-hero-content h1 {
+        font-size: 30px;
+    }
+
+    .contact-info,
+    .contact-services,
+    .contact-form {
+        padding: 22px;
+    }
+
+}

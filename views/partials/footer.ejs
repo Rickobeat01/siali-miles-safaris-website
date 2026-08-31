@@ -1,0 +1,54 @@
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-column">
+                <h3><%= settings.site_name %></h3>
+                <p>
+                    Discover unforgettable African adventures,
+                    breathtaking landscapes and incredible
+                    wildlife with us.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/safaris">Safaris</a></li>
+                    <li><a href="/destinations">Destinations</a></li>
+                    <li><a href="/gallery">Gallery</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>📍 <%= settings.address %></p>
+                <p>
+                    <a href="tel:<%= settings.phone %>">
+                        📞 <%= settings.phone %>
+                    </a>
+                </p>
+                <p>
+                    <a href="mailto:<%= settings.email %>">
+                        ✉️ <%= settings.email %>
+                    </a>
+                </p>
+                <p>
+                    <a href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener noreferrer">
+                        💬 WhatsApp Us
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <%= new Date().getFullYear() %> <%= settings.site_name %>. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

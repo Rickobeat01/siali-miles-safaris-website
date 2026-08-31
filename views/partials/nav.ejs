@@ -1,0 +1,23 @@
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="/" style="color:inherit; text-decoration:none;">
+                    <%= settings.site_name.replace(' Safaris', '') %>
+                    <span>Safaris</span>
+                </a>
+            </div>
+
+            <ul class="nav-links" id="navigation-menu">
+                <li><a href="/" class="<%= page === 'home' ? 'active' : '' %>">Home</a></li>
+                <li><a href="/safaris" class="<%= page === 'safaris' ? 'active' : '' %>">Safaris</a></li>
+                <li><a href="/destinations" class="<%= page === 'destinations' ? 'active' : '' %>">Destinations</a></li>
+                <li><a href="/gallery" class="<%= page === 'gallery' ? 'active' : '' %>">Gallery</a></li>
+                <li><a href="/about" class="<%= page === 'about' ? 'active' : '' %>">About Us</a></li>
+                <li><a href="/contact" class="<%= page === 'contact' ? 'active' : '' %>">Contact</a></li>
+            </ul>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navigation-menu">
+                ☰
+            </button>
+        </nav>
+    </header>

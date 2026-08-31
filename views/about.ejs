@@ -1,0 +1,101 @@
+<%- include('partials/header', { pageTitle: 'About Us | ' + settings.site_name }) %>
+<%- include('partials/nav') %>
+
+<section class="page-hero">
+    <div class="page-hero-content">
+        <p class="section-subtitle"><%= settings.tagline.toUpperCase() %></p>
+        <h1>About <%= settings.site_name %></h1>
+        <p>
+            Creating memorable journeys through Kenya
+            with comfort, care and a passion for adventure.
+        </p>
+    </div>
+</section>
+
+<main>
+    <section class="about-section">
+
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Discover Africa With Us</h2>
+                <p>
+                    <%= settings.site_name %> is a Kenyan travel company dedicated
+                    to creating memorable journeys with a touch of elegance.
+                    We help our clients discover Kenya through carefully
+                    planned travel experiences, reliable service and
+                    personalised attention.
+                </p>
+                <p>
+                    Our services include car hire, tours and safaris,
+                    hiking and camping, hotel reservations, air ticketing
+                    and team building experiences. Whether you are travelling
+                    for adventure, relaxation, business or a special occasion,
+                    we are here to make your journey smooth and enjoyable.
+                </p>
+                <p>
+                    From the wildlife-rich plains of the Maasai Mara and the
+                    magnificent views of Mount Kilimanjaro to the beautiful
+                    Kenyan coast, we help you experience the very best of
+                    Kenya while travelling in comfort and style.
+                </p>
+            </div>
+
+            <div class="about-image">
+                <img src="/images/safari.jpg" alt="Siali Miles Safari">
+            </div>
+        </div>
+
+        <!-- Mission -->
+        <div class="mission">
+            <p class="section-subtitle">OUR PURPOSE</p>
+            <h2>Our Mission</h2>
+            <p>
+                Our mission is to provide exceptional travel
+                experiences with a touch of elegance, while
+                connecting our clients with the beauty,
+                adventure and culture of Kenya.
+            </p>
+        </div>
+
+        <!-- Services (dynamic) -->
+        <div class="services">
+            <div class="section-title">
+                <p class="section-subtitle">WHAT WE OFFER</p>
+                <h2>Our Services</h2>
+                <p>
+                    From getting you there to creating unforgettable
+                    experiences, <%= settings.site_name %> offers a complete
+                    range of travel services.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <% services.forEach(function(service) { %>
+                    <div class="service-card">
+                        <h3><%= service.title %></h3>
+                        <p><%= service.description %></p>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+
+        <!-- Values -->
+        <div class="values">
+            <div class="value">
+                <h3>Adventure</h3>
+                <p>We create exciting experiences that bring you closer to nature.</p>
+            </div>
+            <div class="value">
+                <h3>Authenticity</h3>
+                <p>We believe in genuine experiences, local knowledge and meaningful journeys.</p>
+            </div>
+            <div class="value">
+                <h3>Excellence</h3>
+                <p>We strive to provide excellent service from the moment you contact us.</p>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<%- include('partials/footer') %>

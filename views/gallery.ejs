@@ -1,0 +1,42 @@
+<%- include('partials/header', { pageTitle: 'Gallery | ' + settings.site_name }) %>
+<%- include('partials/nav') %>
+
+<section class="page-hero">
+    <div class="page-hero-content">
+        <p class="section-subtitle"><%= settings.tagline.toUpperCase() %></p>
+        <h1>Moments From Kenya</h1>
+        <p>
+            Explore the landscapes, wildlife and unforgettable
+            moments that make every journey with <%= settings.site_name %> special.
+        </p>
+    </div>
+</section>
+
+<main>
+    <section class="gallery-section">
+        <div class="section-title">
+            <p class="section-subtitle">EXPERIENCE THE JOURNEY</p>
+            <h2>Explore Kenya With Us</h2>
+            <p>
+                Take a glimpse into the experiences we create —
+                from exciting wildlife encounters and dramatic
+                landscapes to memorable moments on the road.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+            <% if (!images.length) { %>
+                <p>No gallery images yet — check back soon.</p>
+            <% } %>
+            <% images.forEach(function(img) { %>
+                <div class="gallery-item">
+                    <a href="<%= img.image %>" target="_blank" rel="noopener noreferrer">
+                        <img src="<%= img.image %>" alt="<%= img.caption || 'Siali Miles Safaris' %>">
+                    </a>
+                </div>
+            <% }); %>
+        </div>
+    </section>
+</main>
+
+<%- include('partials/footer') %>
